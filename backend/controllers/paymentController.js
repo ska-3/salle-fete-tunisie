@@ -1,8 +1,7 @@
 import Stripe from 'stripe';
 import Reservation from '../models/Reservation.js';
 
-const stripe = new Stripe('sk_test_51SmzR0DSuWXkeB9hHccgM4wK84gMbzr7Haol5r8S3ZaN3Svm6OZiCH4ZxG49kPvvKdQtKl8bD3XeSLjPO0S8OzpJ00th9HdFHp');
-
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 console.log('✅ Stripe initialisé avec USD');
 
 export const createCheckoutSession = async (req, res) => {
